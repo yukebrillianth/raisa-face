@@ -49,7 +49,7 @@ bool PowerManager::check_battery_charging()
     {
         string status;
         getline(statusFile, status);
-        charging = (status != "discharging");
+        charging = (status != "Discharging");
         statusFile.close();
 
         if (charging && !battery_charging)

@@ -24,11 +24,11 @@ class AudioCommandNode(Node):
         elif msg.data == 'charging':
             self.play_sound('charging.wav')
         elif msg.data == 'not_charging':
-            self.play_sound('discharging.mp3')
+            self.play_sound('discharging.mp3', format="mp3")
 
-    def play_sound(self, file_name="greet.wav"):
+    def play_sound(self, file_name="greet.wav", format="wav"):
         sound_path = Path(__file__).resolve().parents[3] / "sounds" / file_name
-        sound = AudioSegment.from_file(sound_path, format="wav")
+        sound = AudioSegment.from_file(sound_path, format=format)
         play(sound)
 
 def main(args=None):
