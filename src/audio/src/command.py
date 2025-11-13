@@ -21,6 +21,10 @@ class AudioCommandNode(Node):
         self.get_logger().info(f'Received audio command: {msg.data}')
         if msg.data == 'greet':
             self.play_sound('greet.wav')
+        elif msg.data == 'charging':
+            self.play_sound('charging.wav')
+        elif msg.data == 'not_charging':
+            self.play_sound('discharging.mp3')
 
     def play_sound(self, file_name="greet.wav"):
         sound_path = Path(__file__).resolve().parents[3] / "sounds" / file_name

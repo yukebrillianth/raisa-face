@@ -106,6 +106,7 @@ RobotEyes::RobotEyes(QWidget *parent) : QWidget(parent)
                std::shared_ptr<scalarpunk_interfaces::srv::EmotionCommand::Response> response)
         {
             QString emotion = QString::fromStdString(request->emotion);
+            ;
 
             if (emotion == "smile")
             {
@@ -446,7 +447,8 @@ void RobotEyes::paintEvent(QPaintEvent *)
         // p.drawEllipse(rightBlush);
 
         // Anime-style blush: three slanted lines (45 degrees) for each cheek
-        QColor blushColor(255, 105, 180, 120);                     // Barbie pink with soft transparency
+        // QColor blushColor(255, 105, 180, 120);                     // Barbie pink with soft transparency
+        QColor blushColor(255, 64, 196);                           // Barbie pink with soft transparency
         QPen blushPen(blushColor, 4, Qt::SolidLine, Qt::RoundCap); // <- thicker
         p.setPen(blushPen);
 
@@ -633,7 +635,7 @@ void RobotEyes::Charging()
 
     allowBlinking = true;
 
-    movement_eyes = true;
+    movement_eyes = false;
     eyeOffset = 0;
     eyeSquash = 0;
 }

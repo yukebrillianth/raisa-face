@@ -22,7 +22,7 @@ class HandDetection(Node):
         self.timer = self.create_timer(0.2, self.process_frame)
         self.hands = mp_hands.Hands(
             max_num_hands=1,
-            min_detection_confidence=0.4,
+            min_detection_confidence=0.7,
             min_tracking_confidence=0.4
         )
 
@@ -72,9 +72,9 @@ class HandDetection(Node):
             if self.is_hand_open(lm):
                 gesture = 1
                 if not self.smile_active:
-                    self.call_emotion_async('smile')
+                    self.call_emotion_async('happy')
                     self.smile_active = True
-                    self.smile_deadline = now + Duration(seconds=1.0)
+                self.smile_deadline = now + Duration(seconds=8.0)
             elif self.is_fist(lm):
                 gesture = 0
 
@@ -92,19 +92,19 @@ class HandDetection(Node):
         self.audio_publisher.publish(audio_msg)
         self.get_logger().info(f"Published: {gesture}")
 
-        # if results.multi_hand_landmarks:
-        #     for hand_landmarks in results.multi_hand_landmarks:
-        #         mp_drawing.draw_landmarks(
-        #             frame,
-        #             hand_landmarks,
-        #             mp_hands.HAND_CONNECTIONS,
-        #             mp_drawing.DrawingSpec(color=(0, 255, 0), thickness=2, circle_radius=2),
-        #             mp_drawing.DrawingSpec(color=(0, 0, 255), thickness=2),
-        #         )
-        # cv2.imshow("Hand Landmarks", frame)
-        # if cv2.waitKey(1) == 27:
-        #     rclpy.shutdown()
-        #     cv2.destroyAllWindows()
+        if results.multi_hand_landmarks:
+            for hand_landmarks in results.multi_hand_landmarks:
+                mp_drawing.draw_landmarks(
+                    frame,
+                    hand_landmarks,
+                    mp_hands.HAND_CONNECTIONS,
+                    mp_drawing.DrawingSpec(color=(0, 255, 0), thickness=2, circle_radius=2),
+                    mp_drawing.DrawingSpec(color=(0, 0, 255), thickness=2),
+                )
+        cv2.imshow("Hand Landmarks", frame)
+        if cv2.waitKey(1) == 27:
+            rclpy.shutdown()
+            cv2.destroyAllWindows()
 
 
 def main(args=None):

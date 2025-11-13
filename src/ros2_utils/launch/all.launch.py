@@ -29,8 +29,17 @@ def generate_launch_description():
         respawn=True
     )
 
+    power_manager = Node(
+        package='hardware',
+        executable='power',
+        name='power_manager_node',
+        output='screen',
+        respawn=True
+    )
+
     return LaunchDescription([
         hand_detection,
         face_ui,
-        audio_command
+        audio_command,
+        power_manager
     ])
