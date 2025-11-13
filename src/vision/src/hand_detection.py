@@ -5,6 +5,7 @@ import rclpy
 from rclpy.duration import Duration
 from rclpy.node import Node
 from std_msgs.msg import Int8
+from std_msgs.msg import String
 from scalarpunk_interfaces.srv import EmotionCommand
 
 mp_hands = mp.solutions.hands
@@ -14,6 +15,7 @@ class HandDetection(Node):
     def __init__(self):
         super().__init__('hand_track_node')
         self.publisher = self.create_publisher(Int8, 'hand_gesture', 10)
+        self.audio_publisher = self.create_publisher(String, 'audio_command', 10)
         self.declare_parameter('camera_device', '/dev/v4l/by-id/usb-Generic_Integrated_Camera_200901010001-video-index0')
         self.cap = cv2.VideoCapture(self.get_parameter('camera_device').get_parameter_value().string_value)
 
@@ -84,6 +86,10 @@ class HandDetection(Node):
         msg = Int8()
         msg.data = gesture
         self.publisher.publish(msg)
+
+        audio_msg = String()
+        audio_msg.data = 'greet' if gesture == 1 else ''
+        self.audio_publisher.publish(audio_msg)
         self.get_logger().info(f"Published: {gesture}")
 
         # if results.multi_hand_landmarks:

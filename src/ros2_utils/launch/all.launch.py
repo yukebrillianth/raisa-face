@@ -21,7 +21,16 @@ def generate_launch_description():
         respawn=True
     )
 
+    audio_command = Node(
+        package='audio',
+        executable='command.py',
+        name='audio_command_node',
+        output='screen',
+        respawn=True
+    )
+
     return LaunchDescription([
         hand_detection,
-        face_ui
+        face_ui,
+        audio_command
     ])

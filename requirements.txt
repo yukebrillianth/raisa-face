@@ -1,0 +1,5 @@
+pydub
+rclpy
+opencv-python
+mediapipe
+std_msgs
