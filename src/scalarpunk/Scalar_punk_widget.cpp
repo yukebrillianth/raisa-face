@@ -8,6 +8,8 @@
 
 #include <QRandomGenerator>
 #include <QtMath>
+#include <QCoreApplication>
+#include <QMetaObject>
 
 RobotEyes::RobotEyes(QWidget *parent) : QWidget(parent)
 {
@@ -72,6 +74,15 @@ RobotEyes::RobotEyes(QWidget *parent) : QWidget(parent)
         { goToSleep(); }};
 
     rclcpp::init(0, nullptr); // Initialize ROS2
+
+    rclcpp::on_shutdown([]()
+                        {
+                            auto *app = QCoreApplication::instance();
+                            if (app)
+                            {
+                                QMetaObject::invokeMethod(app, "quit", Qt::QueuedConnection);
+                            }
+                        });
 
     // Ensure ROS 2 node initialization
     node = rclcpp::Node::make_shared("robot_eyes_node");
@@ -165,7 +176,10 @@ RobotEyes::RobotEyes(QWidget *parent) : QWidget(parent)
 
 RobotEyes::~RobotEyes()
 {
-    rclcpp::shutdown(); // Properly shut down ROS
+    if (rclcpp::ok())
+    {
+        rclcpp::shutdown(); // Properly shut down ROS
+    }
     if (ros_spin_thread.joinable())
     {
         ros_spin_thread.join(); // Wait for the thread to finish

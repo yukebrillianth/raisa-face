@@ -17,7 +17,10 @@ class HandDetection(Node):
         self.publisher = self.create_publisher(Int8, 'hand_gesture', 10)
         self.audio_publisher = self.create_publisher(String, 'audio_command', 10)
         self.declare_parameter('camera_device', '/dev/v4l/by-id/usb-Generic_Integrated_Camera_200901010001-video-index0')
-        self.cap = cv2.VideoCapture(self.get_parameter('camera_device').get_parameter_value().string_value)
+        self.declare_parameter('smile_hold_seconds', 8.0)
+        camera_path = self.get_parameter('camera_device').get_parameter_value().string_value
+        self.smile_hold_seconds = self.get_parameter('smile_hold_seconds').value
+        self.cap = cv2.VideoCapture(camera_path)
 
         self.timer = self.create_timer(0.2, self.process_frame)
         self.hands = mp_hands.Hands(
@@ -74,7 +77,7 @@ class HandDetection(Node):
                 if not self.smile_active:
                     self.call_emotion_async('happy')
                     self.smile_active = True
-                self.smile_deadline = now + Duration(seconds=8.0)
+                self.smile_deadline = now + Duration(seconds=self.smile_hold_seconds)
             elif self.is_fist(lm):
                 gesture = 0
 
